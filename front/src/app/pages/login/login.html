@@ -1,0 +1,37 @@
+<div class="login-page">
+  <div class="login-wrap anim-fade-up">
+
+    <div class="login-header">
+      <p class="login-header__eyebrow">Bienvenue sur</p>
+      <h1 class="title-font login-header__title">Le Juste Prix</h1>
+      <p class="login-header__sub">Testez votre connaissance des prix IKEA</p>
+    </div>
+
+    <div class="g-card login-card anim-fade-up delay-1">
+      <h2 class="login-card__title title-font">Connexion</h2>
+
+      <form [formGroup]="formulaire" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput placeholder="Ex. john.doe@example.com" formControlName="email" />
+          @if (formulaire.get('email')?.hasError('required')) {
+            <mat-error>L'email est obligatoire</mat-error>
+          } @else {
+            <mat-error>L'email est mal formé</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="mt-4">
+          <mat-label>Mot de passe</mat-label>
+          <input matInput type="password" formControlName="password" />
+          <mat-error>Le mot de passe est obligatoire</mat-error>
+        </mat-form-field>
+
+        <button class="btn btn-accent login-submit" type="submit" [disabled]="formulaire.invalid">
+          Connexion
+        </button>
+      </form>
+    </div>
+
+  </div>
+</div>

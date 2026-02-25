@@ -1,0 +1,47 @@
+<div class="sessions-page">
+
+  <div class="sessions-header anim-fade-up">
+    <h1 class="title-font sessions-header__title">Sessions</h1>
+    <p class="sessions-header__sub">Rejoignez une session et défiez vos amis</p>
+  </div>
+
+  @if (sessions().length === 0) {
+    <div class="sessions-empty anim-fade-up delay-1">
+      <p>Aucune session disponible pour le moment.</p>
+    </div>
+  } @else {
+    <div class="sessions-grid">
+      @for (session of sessions(); track session.id; let i = $index) {
+        <div class="g-card session-card anim-fade-up" [style.animation-delay]="(i * 0.06) + 's'">
+          <div class="session-card__top">
+            <h2 class="session-card__name title-font">{{ session.nom }}</h2>
+            <div class="session-card__meta">
+              <span class="session-card__creator">{{ session.createur }}</span>
+              <span class="session-card__count">{{ session.participants.length }} joueur(s)</span>
+            </div>
+          </div>
+          <div class="session-card__bottom">
+            @if (aTermine(session)) {
+              <button class="btn btn-ghost session-card__btn" (click)="rejoindre(session.id)">
+                Voir le classement
+              </button>
+            } @else {
+              <button class="btn btn-accent session-card__btn" (click)="rejoindre(session.id)">
+                Rejoindre →
+              </button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  @if (authentification.isAdmin()) {
+    <div class="sessions-admin anim-fade-up delay-3">
+      <button class="btn btn-outline-accent" routerLink="/create-session">
+        + Créer une session
+      </button>
+    </div>
+  }
+
+</div>

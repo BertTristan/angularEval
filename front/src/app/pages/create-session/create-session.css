@@ -1,0 +1,50 @@
+.create-page {
+  min-height: calc(100vh - 58px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.create-wrap {
+  width: 100%;
+  max-width: 460px;
+}
+
+.create-header {
+  margin-bottom: 1.75rem;
+}
+
+.create-back {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-decoration: none;
+  margin-bottom: 1rem;
+  transition: color 0.2s;
+}
+.create-back:hover { color: var(--accent); }
+
+.create-header__title {
+  font-size: 2.8rem;
+  margin: 0;
+  color: var(--text);
+  line-height: 1;
+}
+
+.create-header__sub {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.create-card {
+  padding: 2rem;
+}
+
+.create-submit {
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 13px;
+  font-size: 1rem;
+}

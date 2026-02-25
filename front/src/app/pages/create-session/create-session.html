@@ -1,0 +1,29 @@
+<div class="create-page">
+  <div class="create-wrap">
+
+    <div class="create-header anim-fade-up">
+      <a class="create-back" routerLink="/session">← Sessions</a>
+      <h1 class="title-font create-header__title">Nouvelle session</h1>
+      <p class="create-header__sub">4 produits seront sélectionnés aléatoirement</p>
+    </div>
+
+    <div class="g-card create-card anim-fade-up delay-1">
+      <form [formGroup]="formulaire" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline">
+          <mat-label>Nom de la session</mat-label>
+          <input matInput formControlName="nom" placeholder="Ex. DFS 25-26" />
+          @if (formulaire.get('nom')?.hasError('required')) {
+            <mat-error>Le nom est obligatoire</mat-error>
+          } @else {
+            <mat-error>Minimum 3 caractères</mat-error>
+          }
+        </mat-form-field>
+
+        <button class="btn btn-accent create-submit" type="submit" [disabled]="formulaire.invalid">
+          Créer la session
+        </button>
+      </form>
+    </div>
+
+  </div>
+</div>

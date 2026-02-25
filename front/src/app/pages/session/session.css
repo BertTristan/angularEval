@@ -1,0 +1,87 @@
+.sessions-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.sessions-header {
+  margin-bottom: 2.5rem;
+}
+
+.sessions-header__title {
+  font-size: 3rem;
+  margin: 0;
+  color: var(--text);
+}
+
+.sessions-header__sub {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.sessions-empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 4rem 0;
+  font-size: 1rem;
+}
+
+.sessions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.session-card {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.session-card__top {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.session-card__name {
+  font-size: 1.6rem;
+  margin: 0;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.session-card__meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.session-card__creator {
+  font-size: 0.82rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.session-card__count {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.session-card__bottom {
+  margin-top: auto;
+}
+
+.session-card__btn {
+  width: 100%;
+}
+
+.sessions-admin {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+}

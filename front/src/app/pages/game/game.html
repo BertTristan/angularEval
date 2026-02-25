@@ -1,0 +1,114 @@
+@if (!session()) {
+  <div class="game-loading">
+    <div class="game-loading__spinner"></div>
+    <p>Chargement de la session…</p>
+  </div>
+} @else {
+
+  @if (etat() !== 'classement') {
+    <div class="game-progress anim-fade-up">
+      @for (i of [0,1,2,3]; track i) {
+        <div class="game-progress__dot"
+             [class.active]="i === currentIndex()"
+             [class.done]="i < currentIndex()">
+        </div>
+      }
+    </div>
+  }
+
+  @if (etat() === 'question') {
+    @if (produitActuel(); as produit) {
+      <div class="game-wrap anim-scale-in">
+        <div class="game-card">
+          <div class="game-card__img-wrap">
+            <img [src]="produit.url" [alt]="produit.nom" class="game-card__img" />
+            <div class="game-card__img-overlay"></div>
+          </div>
+          <div class="game-card__body">
+            <div class="game-card__step">Question {{ currentIndex() + 1 }} / {{ session()!.produits.length }}</div>
+            <h2 class="title-font game-card__name">{{ produit.nom }}</h2>
+            <p class="game-card__hint">À combien estimez-vous ce produit ?</p>
+
+            <form [formGroup]="formulaire" (ngSubmit)="onSubmit()" class="game-form">
+              <div class="game-input-wrap">
+                <mat-form-field appearance="outline">
+                  <mat-label>Votre estimation</mat-label>
+                  <input matInput type="number" formControlName="prix" min="0" step="0.01" />
+                  <mat-error>Veuillez entrer un prix valide</mat-error>
+                </mat-form-field>
+                <span class="game-input-euro">€</span>
+              </div>
+              <button class="btn btn-accent game-submit" type="submit" [disabled]="formulaire.invalid">
+                Envoyer ma réponse
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    }
+  }
+
+  @if (etat() === 'resultat') {
+    @if (resultat(); as res) {
+      <div class="game-wrap anim-scale-in">
+        <div class="game-card">
+          <div class="game-card__img-wrap">
+            <img [src]="produitActuel()?.url" [alt]="produitActuel()?.nom" class="game-card__img dimmed" />
+            <div class="game-card__img-overlay"></div>
+          </div>
+          <div class="game-card__body">
+            <h2 class="title-font game-card__name">{{ produitActuel()?.nom }}</h2>
+
+            <div class="result-grid">
+              <div class="result-item anim-fade-up delay-1">
+                <span class="result-item__label">Prix réel</span>
+                <span class="result-item__value accent">{{ res.prixReel }} €</span>
+              </div>
+              <div class="result-item anim-fade-up delay-2">
+                <span class="result-item__label">Points obtenus</span>
+                <span class="result-item__value" [class.perfect]="res.points === 100">
+                  {{ res.points }}<small>/100</small>
+                </span>
+              </div>
+            </div>
+
+            <div class="result-bar-wrap anim-fade-up delay-3">
+              <div class="result-bar">
+                <div class="result-bar__fill" [style.width]="res.points + '%'"></div>
+              </div>
+            </div>
+
+            <button class="btn btn-accent game-submit anim-fade-up delay-4" (click)="continuer()">
+              Continuer →
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  }
+
+  @if (etat() === 'classement') {
+    <div class="classement-page anim-fade-up">
+      <div class="classement-header">
+        <h1 class="title-font classement-header__title">Classement</h1>
+        <p class="classement-header__session">{{ session()!.nom }}</p>
+      </div>
+
+      <div class="classement-list">
+        @for (entry of classement(); track entry.utilisateur; let i = $index) {
+          <div class="classement-item anim-fade-up g-card" [style.animation-delay]="(i * 0.07) + 's'"
+               [class.gold]="i === 0" [class.silver]="i === 1" [class.bronze]="i === 2">
+            <span class="classement-item__rank">{{ i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1) }}</span>
+            <span class="classement-item__user">{{ entry.utilisateur }}</span>
+            <span class="classement-item__pts">{{ entry.points }} pts</span>
+          </div>
+        }
+      </div>
+
+      <button class="btn btn-ghost classement-back" routerLink="/session">
+        ← Retour aux sessions
+      </button>
+    </div>
+  }
+
+}

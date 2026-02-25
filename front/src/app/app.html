@@ -1,0 +1,10 @@
+<nav class="app-nav">
+  <span class="app-nav__logo title-font">LE JUSTE PRIX</span>
+  @if (authentification.logged()) {
+    <button class="btn btn-ghost" (click)="logout()">Déconnexion</button>
+  }
+</nav>
+
+<main class="app-main">
+  <router-outlet />
+</main>
